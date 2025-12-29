@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="page">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="badge">Image Action Recognition</div>
+      <h1 class="title">{{ title }}</h1>
+      <p class="subtitle">Upload one image → get one action + one caption.</p>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+      <section class="card">
+        <div class="card-head">
+          <h2>Upload Image</h2>
+          <span class="hint">PNG / JPG / JPEG / WEBP</span>
+        </div>
+
+        <div class="controls">
+          <input id="file" type="file" accept="image/*" />
+          <button id="btn">Predict</button>
+        </div>
+
+        <div class="preview">
+          <img id="img" alt="preview" />
+          <div id="hintBox" class="hintBox">Preview will appear here</div>
+        </div>
+
+        <div id="status" class="status">Waiting for an image…</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Result</h2>
+          <span class="hint">Action + Caption</span>
+        </div>
+
+        <div class="result">
+          <div class="label">Action</div>
+          <div id="action" class="action">—</div>
+
+          <div class="label">Caption</div>
+          <div id="caption" class="caption">—</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+   <footer class="footer">
+  <div class="footer-simple">
+    <span>Copyright © <span id="year"></span> ActionVista</span>
+  </div>
+</footer>
+
+
+  <script src="/static/app.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
